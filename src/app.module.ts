@@ -16,6 +16,15 @@ class ChildGuard extends BaseGuard {
   }
 }
 
+// Overrides canActivate: gets no span.
+@Injectable()
+class ChildWithSuperGuard extends BaseGuard {
+  canActivate(context: ExecutionContext): boolean {
+    super.canActivate(context);
+    return true;
+  }
+}
+
 // Same method, but no parent class: gets a span.
 @Injectable()
 class StandaloneGuard implements CanActivate {
@@ -38,6 +47,12 @@ class AppController {
     return 'ok';
   }
 
+  @UseGuards(ChildWithSuperGuard)
+  @Get('super')
+  superchild() {
+    return 'ok';
+  }
+  
   @UseGuards(StandaloneGuard)
   @Get('standalone')
   standalone() {
